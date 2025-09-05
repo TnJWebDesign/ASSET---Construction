@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brickwood Construction | Building Excellence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-image {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .mobile-menu.active {
+            max-height: 500px;
+        }
+        
+        .counter-item {
+            transition: all 0.3s ease;
+        }
+        
+        .counter-item:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-100">
+    <!-- Navigation -->
+    <nav class="bg-gray-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-hammer text-amber-700 text-2xl mr-2"></i>
+                <span class="font-bold text-xl">Brickwood<span class="text-amber-700">Construct</span></span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-amber-500 transition">Home</a>
+                <a href="#about" class="hover:text-amber-500 transition">About</a>
+                <a href="#services" class="hover:text-amber-500 transition">Services</a>
+                <a href="#projects" class="hover:text-amber-500 transition">Projects</a>
+                <a href="#contact" class="hover:text-amber-500 transition">Contact</a>
+            </div>
+            
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-button" class="md:hidden focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu bg-gray-800 md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="#home" class="block px-3 py-2 hover:bg-gray-700 rounded-md">Home</a>
+                <a href="#about" class="block px-3 py-2 hover:bg-gray-700 rounded-md">About</a>
+                <a href="#services" class="block px-3 py-2 hover:bg-gray-700 rounded-md">Services</a>
+                <a href="#projects" class="block px-3 py-2 hover:bg-gray-700 rounded-md">Projects</a>
+                <a href="#contact" class="block px-3 py-2 hover:bg-gray-700 rounded-md">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero-image flex items-center justify-center text-white">
+        <div class="text-center px-4">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Building Your Vision</h1>
+            <p class="text-xl md:text-2xl mb-8">Quality construction services with 20+ years of experience</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contact" class="bg-amber-700 hover:bg-amber-800 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Get a Quote</a>
+                <a href="#services" class="bg-gray-800 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Our Services</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">About Brickwood Construct</h2>
+                    <p class="text-gray-600 mb-4">Founded in 2003, Brickwood Construct has grown from a small local builder to a regional leader in construction services. Our commitment to quality and customer satisfaction has earned us a reputation for excellence.</p>
+                    <p class="text-gray-600 mb-6">We combine traditional craftsmanship with modern techniques to deliver projects that stand the test of time. Our team of skilled professionals takes pride in every detail, ensuring your project meets the highest standards.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="counter-item bg-white p-4 rounded-lg shadow-md text-center w-40">
+                            <div class="text-3xl font-bold text-amber-700" id="projects-counter">0</div>
+                            <div class="text-gray-600">Projects Completed</div>
+                        </div>
+                        <div class="counter-item bg-white p-4 rounded-lg shadow-md text-center w-40">
+                            <div class="text-3xl font-bold text-amber-700" id="years-counter">0</div>
+                            <div class="text-gray-600">Years Experience</div>
+                        </div>
+                        <div class="counter-item bg-white p-4 rounded-lg shadow-md text-center w-40">
+                            <div class="text-3xl font-bold text-amber-700" id="clients-counter">0</div>
+                            <div class="text-gray-600">Happy Clients</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1605106702734-205df224ecce?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Construction team" class="rounded-lg shadow-xl w-full">
+                        <div class="absolute -bottom-6 -right-6 bg-gray-800 p-4 rounded-lg shadow-lg hidden md:block">
+                            <div class="text-white font-bold text-xl">20+</div>
+                            <div class="text-amber-500">Years in Business</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-gray-800 text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center">Our Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-700 p-6 rounded-lg hover:bg-gray-600 transition duration-300">
+                    <div class="text-amber-500 text-4xl mb-4">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Residential Construction</h3>
+                    <p class="text-gray-300">Custom homes, renovations, and additions designed to meet your lifestyle needs with quality craftsmanship.</p>
+                </div>
+                <div class="bg-gray-700 p-6 rounded-lg hover:bg-gray-600 transition duration-300">
+                    <div class="text-amber-500 text-4xl mb-4">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Commercial Construction</h3>
+                    <p class="text-gray-300">From small retail spaces to large office buildings, we deliver commercial projects on time and on budget.</p>
+                </div>
+                <div class="bg-gray-700 p-6 rounded-lg hover:bg-gray-600 transition duration-300">
+                    <div class="text-amber-500 text-4xl mb-4">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Remodeling</h3>
+                    <p class="text-gray-300">Transform your space with our expert remodeling services, combining functionality and aesthetic appeal.</p>
+                </div>
+                <div class="bg-gray-700 p-6 rounded-lg hover:bg-gray-600 transition duration-300">
+                    <div class="text-amber-500 text-4xl mb-4">
+                        <i class="fas fa-drafting-compass"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Design & Planning</h3>
+                    <p class="text-gray-300">Comprehensive design services to bring your vision to life before construction begins.</p>
+                </div>
+                <div class="bg-gray-700 p-6 rounded-lg hover:bg-gray-600 transition duration-300">
+                    <div class="text-amber-500 text-4xl mb-4">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Project Management</h3>
+                    <p class="text-gray-300">Professional oversight of your project from conception to completion, ensuring quality at every stage.</p>
+                </div>
+                <div class="bg-gray-700 p-6 rounded-lg hover:bg-gray-600 transition duration-300">
+                    <div class="text-amber-500 text-4xl mb-4">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Consultation</h3>
+                    <p class="text-gray-300">Expert advice on all aspects of construction, helping you make informed decisions for your project.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center text-gray-800">Our Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Modern Home" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Lakeside Modern Home</h3>
+                        <p class="text-gray-600 mb-4">A stunning contemporary home with panoramic lake views.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-700 font-bold">Completed: 2022</span>
+                            <a href="#" class="text-gray-800 hover:text-amber-700 transition">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Office Building" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Downtown Office Complex</h3>
+                        <p class="text-gray-600 mb-4">A 12-story commercial building in the heart of the city.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-700 font-bold">Completed: 2021</span>
+                            <a href="#" class="text-gray-800 hover:text-amber-700 transition">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Kitchen Remodel" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800">Historic Kitchen Remodel</h3>
+                        <p class="text-gray-600 mb-4">Preserving character while adding modern functionality.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-700 font-bold">Completed: 2023</span>
+                            <a href="#" class="text-gray-800 hover:text-amber-700 transition">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-gray-800 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">View All Projects</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center text-gray-800">What Our Clients Say</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah Johnson" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Sarah Johnson</h4>
+                            <div class="flex text-amber-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Brickwood Construct built our dream home exactly as we envisioned it. Their attention to detail and communication throughout the process was exceptional."</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Michael Chen</h4>
+                            <div class="flex text-amber-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The office renovation was completed ahead of schedule and under budget. The team was professional and addressed all our concerns promptly."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emily Rodriguez" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Emily Rodriguez</h4>
+                            <div class="flex text-amber-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Our kitchen remodel transformed our entire home. The craftsmanship is outstanding, and they worked within our budget without compromising quality."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <h2 class="text-3xl font-bold mb-6">Get In Touch</h2>
+                    <p class="text-gray-300 mb-6">Ready to start your construction project? Contact us today for a free consultation and quote.</p>
+                    <div class="mb-6">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-map-marker-alt text-amber-500 mr-3"></i>
+                            <span class="text-gray-300">123 Construction Ave, Builders City, BC 12345</span>
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-phone text-amber-500 mr-3"></i>
+                            <span class="text-gray-300">(555) 123-4567</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-amber-500 mr-3"></i>
+                            <span class="text-gray-300">contact@brickwoodconstruct.com</span>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 hover:bg-gray-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <form class="bg-gray-700 p-6 rounded-lg shadow-lg">
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-300 mb-2">Name</label>
+                            <input type="text" id="name" class="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg focus:outline-none focus:border-amber-500 text-white">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-300 mb-2">Email</label>
+                            <input type="email" id="email" class="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg focus:outline-none focus:border-amber-500 text-white">
+                        </div>
+                        <div class="mb-4">
+                            <label for="phone" class="block text-gray-300 mb-2">Phone</label>
+                            <input type="tel" id="phone" class="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg focus:outline-none focus:border-amber-500 text-white">
+                        </div>
+                        <div class="mb-4">
+                            <label for="service" class="block text-gray-300 mb-2">Service Needed</label>
+                            <select id="service" class="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg focus:outline-none focus:border-amber-500 text-white">
+                                <option value="">Select a service</option>
+                                <option value="residential">Residential Construction</option>
+                                <option value="commercial">Commercial Construction</option>
+                                <option value="remodeling">Remodeling</option>
+                                <option value="design">Design & Planning</option>
+                                <option value="consultation">Consultation</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-300 mb-2">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg focus:outline-none focus:border-amber-500 text-white"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-amber-700 hover:bg-amber-800 text-white font-bold py-3 px-4 rounded-lg transition duration-300">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center">
+                        <i class="fas fa-hammer text-amber-700 text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-white">Brickwood<span class="text-amber-700">Construct</span></span>
+                    </div>
+                    <p class="mt-2">Building excellence since 2003</p>
+                </div>
+                <div class="flex flex-col items-center md:items-end">
+                    <p class="mb-2">&copy; 2023 Brickwood Construct. All rights reserved.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-amber-500 transition">Privacy Policy</a>
+                        <a href="#" class="hover:text-amber-500 transition">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        const mobileLinks = document.querySelectorAll('#mobile-menu a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+        
+        // Animated counters
+        function animateCounter(elementId, targetCount, duration = 2000) {
+            const element = document.getElementById(elementId);
+            const step = targetCount / (duration / 16); // 60fps
+            let currentCount = 0;
+            
+            const counterInterval = setInterval(() => {
+                currentCount += step;
+                if (currentCount >= targetCount) {
+                    clearInterval(counterInterval);
+                    currentCount = targetCount;
+                }
+                element.textContent = Math.floor(currentCount);
+            }, 16);
+        }
+        
+        // Start counters when they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter('projects-counter', 287);
+                    animateCounter('years-counter', 20);
+                    animateCounter('clients-counter', 154);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.getElementById('about'));
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
